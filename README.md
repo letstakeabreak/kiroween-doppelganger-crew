@@ -4,6 +4,14 @@ A [Kiro Crew](https://kiro.dev/docs/crew/apps.md) app that stops an agent from i
 
 It is the Crew companion to [Doppelgänger](https://github.com/letstakeabreak/kiroween-doppelganger), our Kiroween 2026 entry, which measures how often a model's answers about a repository match the code. This app moves that check into the moment the answer is written.
 
+![Doppelganger Crew page inside Kiro Crew: 6 claims, 4 match the source, 1 not in repo, 1 wrong line](docs/crew-check-claims.png)
+
+*Running inside Kiro Crew 0.14.1. One pasted answer, checked against the Doppelgänger repository: two names and two citations match, `rankMissedFacts` does not exist, and `src/steer.js:90` points at no definition.*
+
+![Doppelganger agent in a Kiro Crew chat: it calls repo map and check answer, then reports the ghost](docs/crew-agent-chat.png)
+
+*Ask the Doppelganger agent sends the same answer to a Crew chat. The agent calls `repo_map` and `check_answer` through the app's MCP server and names `rankMissedFacts` as the ghost.*
+
 ## What is in the app
 
 | Part | File | What it does |
@@ -14,7 +22,7 @@ It is the Crew companion to [Doppelgänger](https://github.com/letstakeabreak/ki
 | MCP server | `mcp/server.mjs` | Zero-dependency stdio server with `repo_map`, `who_defines`, `check_answer` |
 | Checker | `lib/repo.mjs`, `lib/facts.js` | Static fact extraction (definitions, imports) reused from Doppelgänger under MIT |
 | Backend | `backend/server.py` | `POST /check` for the page; verifies the gateway's `X-KiroCrew-Proxy` HMAC and fails closed |
-| Page | `ui/src/App.tsx` → `ui/dist/index.mjs` | Paste any answer, even one from another assistant, and see each claim marked |
+| Page | `ui/src/App.tsx` → `ui/dist/index.mjs` | Paste any answer, even one from another assistant, and see each claim marked. **Ask the Doppelganger agent** opens a Crew chat with that answer |
 
 ## Claim statuses
 
@@ -32,7 +40,7 @@ Needs Kiro Crew 0.13+ and Node.js 18+ on the gateway host. The UI bundle is comm
 kirocrew app install https://github.com/letstakeabreak/kiroween-doppelganger-crew.git
 ```
 
-Crew blocks third-party app code by default. Enable it from the dashboard App Store, which asks you to trust this app.
+Crew blocks third-party app code by default. Open **Apps → Library**, select **Enable** on Doppelganger Crew and trust it in the dialog. The app's MCP server is mounted for the agent as `@doppelganger-crew:doppelganger-crew`.
 
 ## Test
 
