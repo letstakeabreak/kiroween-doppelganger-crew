@@ -12,7 +12,7 @@ type CheckResponse = {
   result?: { claims: number; verified: number; ghosts: number; drifted: number; symbols: SymbolRow[]; citations: CitationRow[] }
 }
 
-const tone: Record<string, string> = { verified: 'success', drifted: 'warning', ghost: 'danger' }
+const tone: Record<string, string> = { verified: 'ok', drifted: 'warn', ghost: 'err' }
 const label: Record<string, string> = { verified: 'Matches source', drifted: 'Wrong line', ghost: 'Not in repo' }
 
 export default function DoppelgangerCrew() {
@@ -47,7 +47,7 @@ export default function DoppelgangerCrew() {
           <textarea id="dc-answer" className="w-full min-h-[140px] rounded-md border p-2 text-sm font-mono bg-transparent" value={answer} onChange={e => setAnswer(e.target.value)} />
           <div className="flex gap-2 mt-3">
             <Btn onClick={check} disabled={busy || !path.trim() || !answer.trim()}>{busy ? 'Checking…' : 'Check claims'}</Btn>
-            <Btn variant="ghost" onClick={() => launchChat({ agent: 'doppelganger', message: path.trim() ? `Repository: ${path.trim()}\n\n` : '' })}>Ask the Doppelganger agent</Btn>
+            <Btn variant="ghost" onClick={() => launchChat.openChat({ agent: 'doppelganger', message: path.trim() ? `Repository: ${path.trim()}. Question: ` : '' })}>Ask the Doppelganger agent</Btn>
           </div>
         </Card>
 

@@ -2,17 +2,17 @@ import { jsxs as r, Fragment as u, jsx as e } from "react/jsx-runtime";
 import { useAppApi as A, useChatLauncher as j } from "@kirocrew/app-sdk";
 import { PageHeader as E, Card as c, CardTitle as f, Input as D, Btn as g, StatCard as i, EmptyState as I, Badge as b } from "@kirocrew/app-sdk/ui";
 import { useState as l } from "react";
-const P = "/apps/doppelganger-crew/api", y = { verified: "success", drifted: "warning", ghost: "danger" }, x = { verified: "Matches source", drifted: "Wrong line", ghost: "Not in repo" };
+const P = "/apps/doppelganger-crew/api", y = { verified: "ok", drifted: "warn", ghost: "err" }, x = { verified: "Matches source", drifted: "Wrong line", ghost: "Not in repo" };
 function B() {
-  const N = A(), C = j(), [n, k] = l(""), [o, w] = l(""), [d, m] = l(!1), [a, h] = l(null);
+  const N = A(), C = j(), [n, k] = l(""), [o, w] = l(""), [d, h] = l(!1), [a, m] = l(null);
   async function v() {
-    m(!0);
+    h(!0);
     try {
-      h(await N.post(`${P}/check`, { path: n.trim(), answer: o }));
+      m(await N.post(`${P}/check`, { path: n.trim(), answer: o }));
     } catch (t) {
-      h({ error: t instanceof Error ? t.message : String(t) });
+      m({ error: t instanceof Error ? t.message : String(t) });
     } finally {
-      m(!1);
+      h(!1);
     }
   }
   const s = a == null ? void 0 : a.result;
@@ -27,9 +27,7 @@ function B() {
         /* @__PURE__ */ e("textarea", { id: "dc-answer", className: "w-full min-h-[140px] rounded-md border p-2 text-sm font-mono bg-transparent", value: o, onChange: (t) => w(t.target.value) }),
         /* @__PURE__ */ r("div", { className: "flex gap-2 mt-3", children: [
           /* @__PURE__ */ e(g, { onClick: v, disabled: d || !n.trim() || !o.trim(), children: d ? "Checking…" : "Check claims" }),
-          /* @__PURE__ */ e(g, { variant: "ghost", onClick: () => C({ agent: "doppelganger", message: n.trim() ? `Repository: ${n.trim()}
-
-` : "" }), children: "Ask the Doppelganger agent" })
+          /* @__PURE__ */ e(g, { variant: "ghost", onClick: () => C.openChat({ agent: "doppelganger", message: n.trim() ? `Repository: ${n.trim()}. Question: ` : "" }), children: "Ask the Doppelganger agent" })
         ] })
       ] }),
       !s && !(a != null && a.error) && /* @__PURE__ */ e("p", { className: "text-sm text-muted", children: "Paste an answer about your repository and select Check claims. Each `symbol` and file.js:LINE is marked Matches source, Wrong line or Not in repo." }),

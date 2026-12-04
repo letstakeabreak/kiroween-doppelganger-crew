@@ -1,6 +1,6 @@
 {
   "name": "doppelganger-crew",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "displayName": "Doppelganger Crew",
   "description": "An agent that answers questions about a local JavaScript or TypeScript repository and checks every function, class and file:line it cites against the source before it replies. Unverified names come back as ghosts, wrong line numbers as drift.",
   "author": "letstakeabreak",
