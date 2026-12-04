@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+# Written by the gateway into an installed copy; machine-local.
+data/
+.app_secret
+installed.json
+app-crons.json

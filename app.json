@@ -1,0 +1,54 @@
+{
+  "name": "doppelganger-crew",
+  "version": "0.1.0",
+  "displayName": "Doppelganger Crew",
+  "description": "An agent that answers questions about a local JavaScript or TypeScript repository and checks every function, class and file:line it cites against the source before it replies. Unverified names come back as ghosts, wrong line numbers as drift.",
+  "author": "letstakeabreak",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.13.0",
+  "repo": "letstakeabreak/kiroween-doppelganger-crew",
+  "iconPath": "assets/icon.png",
+  "tags": ["developer-tools", "code-search", "hallucination-check", "mcp", "javascript", "typescript"],
+  "highlights": [
+    "Doppelganger agent reads a definition map of your repo before answering and cites file:line for every symbol",
+    "check_answer MCP tool marks each backticked symbol and citation as verified, drifted or ghost",
+    "The agent loops until ghosts is 0 and ends its reply with the claim count",
+    "Dashboard page checks any pasted answer, including one from another tool, against a local checkout",
+    "Static analysis only: no model key, no network, nothing leaves the machine"
+  ],
+  "useCases": [
+    "Ask where something is defined in a repository and get only answers whose names and lines exist in the source.",
+    "Paste an answer another assistant gave about your code and see which names it made up."
+  ],
+  "configuration": [
+    "Needs Node.js 18 or newer on the gateway host. Give the agent or the page an absolute path to a local checkout."
+  ],
+  "defaultEnabled": false,
+  "agents": ["agents/doppelganger.json"],
+  "skills": ["skills/verify-repo-claims"],
+  "mcpServers": {
+    "doppelganger-crew": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "autoApprove": ["repo_map", "who_defines", "check_answer"]
+    }
+  },
+  "backend": {
+    "entryPoint": "backend/server.py",
+    "port": "auto",
+    "healthCheck": "/health",
+    "type": "python"
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      { "route": "/apps/doppelganger-crew", "label": "Doppelganger", "icon": "ScanSearch" }
+    ]
+  },
+  "permissions": {
+    "api": ["/apps/doppelganger-crew/api"],
+    "network": false
+  },
+  "dependencies": { "commands": ["node"] },
+  "platform": { "os": ["macos", "linux"] }
+}
