@@ -47,7 +47,7 @@ export default function DoppelgangerCrew() {
           <textarea id="dc-answer" className="w-full min-h-[140px] rounded-md border p-2 text-sm font-mono bg-transparent" value={answer} onChange={e => setAnswer(e.target.value)} />
           <div className="flex gap-2 mt-3">
             <Btn onClick={check} disabled={busy || !path.trim() || !answer.trim()}>{busy ? 'Checking…' : 'Check claims'}</Btn>
-            <Btn variant="ghost" onClick={() => launchChat.openChat({ agent: 'doppelganger', message: path.trim() ? `Repository: ${path.trim()}. Question: ` : '' })}>Ask the Doppelganger agent</Btn>
+            <Btn variant="ghost" onClick={() => launchChat.openChat({ agent: 'doppelganger', message: answer.trim() ? `Repository: ${path.trim()}\nCheck this answer against the source. For each function it names, give the real file:line, and list any that do not exist.\n\n${answer.trim()}` : `Repository: ${path.trim()}\nQuestion: `, autoSend: Boolean(path.trim() && answer.trim()) })}>Ask the Doppelganger agent</Btn>
           </div>
         </Card>
 
