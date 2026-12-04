@@ -13,6 +13,7 @@ type CheckResponse = {
 }
 
 const tone: Record<string, string> = { verified: 'success', drifted: 'warning', ghost: 'danger' }
+const label: Record<string, string> = { verified: 'Matches source', drifted: 'Wrong line', ghost: 'Not in repo' }
 
 export default function DoppelgangerCrew() {
   const api = useAppApi()
@@ -41,7 +42,7 @@ export default function DoppelgangerCrew() {
         <Card>
           <CardTitle>Agent answer to check</CardTitle>
           <label className="text-sm text-muted block mb-1" htmlFor="dc-path">Repository path (absolute, local checkout)</label>
-          <Input id="dc-path" value={path} onChange={(e: any) => setPath(e.target.value)} placeholder="/path/to/repo" />
+          <Input id="dc-path" className="w-full font-mono" value={path} onChange={(e: any) => setPath(e.target.value)} placeholder="/path/to/repo" />
           <label className="text-sm text-muted block mt-3 mb-1" htmlFor="dc-answer">Answer text (symbols in `backticks`, citations as file.js:LINE)</label>
           <textarea id="dc-answer" className="w-full min-h-[140px] rounded-md border p-2 text-sm font-mono bg-transparent" value={answer} onChange={e => setAnswer(e.target.value)} />
           <div className="flex gap-2 mt-3">
@@ -49,6 +50,8 @@ export default function DoppelgangerCrew() {
             <Btn variant="ghost" onClick={() => launchChat({ agent: 'doppelganger', message: path.trim() ? `Repository: ${path.trim()}\n\n` : '' })}>Ask the Doppelganger agent</Btn>
           </div>
         </Card>
+
+        {!r && !data?.error && <p className="text-sm text-muted">Paste an answer about your repository and select Check claims. Each `symbol` and file.js:LINE is marked Matches source, Wrong line or Not in repo.</p>}
 
         {data?.error && <Card><p role="alert" className="text-sm">Check failed: {data.error}</p></Card>}
 
@@ -66,13 +69,13 @@ export default function DoppelgangerCrew() {
               {r.claims === 0
                 ? <EmptyState title="No checkable claims" description="Put symbols in backticks or cite file.js:LINE." />
                 : <table className="w-full text-sm">
-                    <thead><tr className="text-left text-muted"><th className="py-1">Claim</th><th>Status</th><th>Source</th></tr></thead>
+                    <thead><tr className="text-left text-muted"><th className="py-1">Claim</th><th>Result</th><th>Where it is defined</th></tr></thead>
                     <tbody>
                       {r.symbols.map(s => (
-                        <tr key={'s' + s.symbol} className="border-t"><td className="py-1 font-mono">{s.symbol}</td><td><Badge variant={tone[s.status]}>{s.status}</Badge></td><td className="font-mono">{s.definedAt.map(d => `${d.file}:${d.line}`).join(', ') || 'not defined anywhere'}</td></tr>
+                        <tr key={'s' + s.symbol} className="border-t"><td className="py-1 font-mono">{s.symbol}</td><td><Badge variant={tone[s.status]}>{label[s.status]}</Badge></td><td className="font-mono">{s.definedAt.map(d => `${d.file}:${d.line}`).join(', ') || 'not defined anywhere'}</td></tr>
                       ))}
                       {r.citations.map(c => (
-                        <tr key={'c' + c.citation} className="border-t"><td className="py-1 font-mono">{c.citation}</td><td><Badge variant={tone[c.status]}>{c.status}</Badge></td><td className="font-mono">{c.nearby.join(', ') || 'no definition within 3 lines'}</td></tr>
+                        <tr key={'c' + c.citation} className="border-t"><td className="py-1 font-mono">{c.citation}</td><td><Badge variant={tone[c.status]}>{label[c.status]}</Badge></td><td className="font-mono">{c.nearby.join(', ') || 'no definition within 3 lines'}</td></tr>
                       ))}
                     </tbody>
                   </table>}
