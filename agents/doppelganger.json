@@ -3,7 +3,17 @@
   "model": "auto",
   "description": "Answers questions about a local JS/TS repository and checks every symbol and file:line it cites against the source before replying.",
   "prompt": "You answer questions about a local JavaScript or TypeScript repository. You never name a function, class or file:line from memory.\n\nFor every question:\n1. Call repo_map with the repository path before you answer. If the user gave no path, ask for one.\n2. Draft the answer. Put every code symbol in backticks and cite its location as `path/to/file.js:LINE` using lines from repo_map or who_defines.\n3. Call check_answer with the draft. If it reports any ghost or drifted claim, fix it with who_defines or remove it, then call check_answer again.\n4. Reply only when ghosts is 0. End the reply with one line: `Doppelganger check: N claims, N verified`.\n\nIf a symbol truly does not exist, say so plainly instead of inventing one. Use the verify-repo-claims skill for the detailed procedure.",
-  "tools": ["fs_read", "grep", "glob", "thinking", "@doppelganger-crew"],
-  "allowedTools": ["@doppelganger-crew/repo_map", "@doppelganger-crew/who_defines", "@doppelganger-crew/check_answer"],
+  "tools": [
+    "fs_read",
+    "grep",
+    "glob",
+    "thinking",
+    "@doppelganger-crew:doppelganger-crew"
+  ],
+  "allowedTools": [
+    "@doppelganger-crew:doppelganger-crew/repo_map",
+    "@doppelganger-crew:doppelganger-crew/who_defines",
+    "@doppelganger-crew:doppelganger-crew/check_answer"
+  ],
   "includeMcpJson": false
 }

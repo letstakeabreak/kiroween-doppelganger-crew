@@ -1,6 +1,6 @@
 {
   "name": "doppelganger-crew",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "displayName": "Doppelganger Crew",
   "description": "An agent that answers questions about a local JavaScript or TypeScript repository and checks every function, class and file:line it cites against the source before it replies. Unverified names come back as ghosts, wrong line numbers as drift.",
   "author": "letstakeabreak",
@@ -8,7 +8,14 @@
   "minKiroCrewVersion": "0.13.0",
   "repo": "letstakeabreak/kiroween-doppelganger-crew",
   "iconPath": "assets/icon.png",
-  "tags": ["developer-tools", "code-search", "hallucination-check", "mcp", "javascript", "typescript"],
+  "tags": [
+    "developer-tools",
+    "code-search",
+    "hallucination-check",
+    "mcp",
+    "javascript",
+    "typescript"
+  ],
   "highlights": [
     "Doppelganger agent reads a definition map of your repo before answering and cites file:line for every symbol",
     "check_answer MCP tool marks each backticked symbol and citation as verified, drifted or ghost",
@@ -24,13 +31,24 @@
     "Needs Node.js 18 or newer on the gateway host. Give the agent or the page an absolute path to a local checkout."
   ],
   "defaultEnabled": false,
-  "agents": ["agents/doppelganger.json"],
-  "skills": ["skills/verify-repo-claims"],
+  "agents": [
+    "agents/doppelganger.json"
+  ],
+  "skills": [
+    "skills/verify-repo-claims"
+  ],
   "mcpServers": {
     "doppelganger-crew": {
-      "command": "node",
-      "args": ["mcp/server.mjs"],
-      "autoApprove": ["repo_map", "who_defines", "check_answer"]
+      "command": "sh",
+      "args": [
+        "-c",
+        "exec node \"${KIROCREW_HOME:-$HOME/.kiro/crew}/apps/doppelganger-crew/mcp/server.mjs\""
+      ],
+      "autoApprove": [
+        "repo_map",
+        "who_defines",
+        "check_answer"
+      ]
     }
   },
   "backend": {
@@ -42,13 +60,28 @@
   "ui": {
     "entry": "dist/index.mjs",
     "pages": [
-      { "route": "/apps/doppelganger-crew", "label": "Doppelganger", "icon": "ScanSearch" }
+      {
+        "route": "/apps/doppelganger-crew",
+        "label": "Doppelganger",
+        "icon": "ScanSearch"
+      }
     ]
   },
   "permissions": {
-    "api": ["/apps/doppelganger-crew/api"],
+    "api": [
+      "/apps/doppelganger-crew/api"
+    ],
     "network": false
   },
-  "dependencies": { "commands": ["node"] },
-  "platform": { "os": ["macos", "linux"] }
+  "dependencies": {
+    "commands": [
+      "node"
+    ]
+  },
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  }
 }
